@@ -1,0 +1,5 @@
+name: airline_ontime
+version: "1.0.0"
+profile: bts
+
+model-paths: ["models"]
