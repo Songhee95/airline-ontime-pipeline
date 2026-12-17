@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: bronze
+    tables:
+      - name: bts_flights
+        config:
+          external_location: "/opt/airflow/data/bronze/bts/**/*.parquet"

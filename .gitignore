@@ -18,3 +18,4 @@ config/airflow.cfg
 # dbt: generated on each run
 dbt/target/
 dbt/.user.yml
+dbt/dbt_packages/
