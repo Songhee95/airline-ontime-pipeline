@@ -3,3 +3,10 @@ version: "1.0.0"
 profile: bts
 
 model-paths: ["models"]
+
+models:
+  airline_ontime:
+    staging:
+      +materialized: view # staging models are views by default
+    marts:
+      +materialized: table # marts models are tables by default

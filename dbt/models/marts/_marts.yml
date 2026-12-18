@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_airport
+    description: "One row per airport. Built from both origin and destination sides of stg_bts_flights."
+    columns:
+      - name: airport_code
+        data_tests:
+          - unique
+          - not_null
