@@ -10,9 +10,40 @@ models:
           - not_null
 
   - name: dim_date
-    description: "One row per calendar daty, 2025-01-01 to 2026-12-31. Generated with date_spine, not from flight data."
+    description: "One row per calendar day, 2025-01-01 to 2026-12-31. Generated with date_spine, not from flight data."
     columns:
       - name: date_day
         data_tests:
           - unique
           - not_null
+
+  - name: fact_flight
+    description: "One row per scheduled flight leg. Key + measures only"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - flight_date
+              - airline
+              - flight_number
+              - origin
+              - dest
+    columns:
+      - name: flight_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: origin
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_airport')
+                field: airport_code
+      - name: dest
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_airport')
+                field: airport_code
