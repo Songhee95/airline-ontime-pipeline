@@ -11,6 +11,10 @@ renamed AS (
         flight_number_reporting_airline AS flight_number,
         origin,
         dest,
+        origincityname AS origin_city_name,
+        originstate AS origin_state,
+        destcityname AS dest_city_name,
+        deststate AS dest_state,
         CAST(depdelay AS DOUBLE) AS dep_delay,
         CASE cancelled
             WHEN '0.00' THEN false
