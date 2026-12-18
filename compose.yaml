@@ -9,7 +9,7 @@ x-airflow-common:
   build:
     context: ./
     dockerfile: airflow.Dockerfile
-  image: airline-airflow:0.1
+  image: airline-airflow:0.2
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -34,6 +34,7 @@ x-airflow-common:
     - ./config:/opt/airflow/config
     - ./plugins:/opt/airflow/plugins
     - ./data:/opt/airflow/data
+    - ./dbt:/opt/airflow/dbt
   user: "${AIRFLOW_UID:?set AIRFLOW_UID in .env}:0"
   depends_on:
     &airflow-common-depends-on

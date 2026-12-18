@@ -1,0 +1,46 @@
+version: 2 # dbt YAML version (ALWAYS 2)
+
+models:
+  - name: stg_bts_flights
+    description: "BTS on-time flights. One row per scheduled flight leg. Types cast from all-varchar Bronze."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns: # dbt_utils package - grain test
+          arguments:
+            combination_of_columns:
+              - flight_date
+              - airline
+              - flight_number
+              - origin
+              - dest
+      - dbt_utils.expression_is_true: # operated flights must have dep_delay
+          arguments:
+            expression: "is_cancelled or dep_delay is not null"
+
+    columns:
+      - name: flight_date
+        data_tests:
+          - not_null
+      - name: airline
+        data_tests:
+          - not_null
+      - name: flight_number
+        data_tests:
+          - not_null
+      - name: origin
+        data_tests:
+          - not_null
+      - name: is_cancelled
+        data_tests:
+          - not_null # '0.00' / '1.00' 외의 값 여기서 잡힘.
+      - name: dest
+        data_tests:
+          - not_null
+      - name: dep_delay
+        description: "Departure delay in minutes. Negative=early. Observed range -115 to 4300. Some cancelled flights also have a value."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -180
+                max_value: 4500
+
+
