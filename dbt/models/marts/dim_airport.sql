@@ -1,7 +1,7 @@
 -- grain: 1 row = 1 airport (airport_code)
 
 WITH airports AS (
-    SELECT origin AS airport_code, origin_city_name As city_name, origin_state AS state
+    SELECT origin AS airport_code, origin_city_name AS city_name, origin_state AS state
     FROM {{ ref('stg_bts_flights') }}
 
     UNION
