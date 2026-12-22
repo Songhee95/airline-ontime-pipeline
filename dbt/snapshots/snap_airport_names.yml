@@ -1,0 +1,14 @@
+snapshots:
+  - name: snap_airport_names
+    relation: source('synthetic', 'airport_names')
+    config:
+      unique_key: airport_code
+      strategy: timestamp
+      updated_at: updated_at
+    columns:
+      - name: airport_code
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "dbt_valid_to is null"
