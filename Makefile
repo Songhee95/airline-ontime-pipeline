@@ -5,7 +5,7 @@ DBT_FILE = docker compose exec -T airflow-scheduler /opt/airflow/dbt_venv/bin/db
 DBT_DIRS = --project-dir /opt/airflow/dbt --profiles-dir /opt/airflow/dbt
 STG_DIR  = dbt/models/staging
 
-.PHONY: help up down ps build logs dbt-debug dbt-deps dbt-run dbt-test dbt-codegen
+.PHONY: help up down ps build logs dbt-debug dbt-deps dbt-run dbt-test dbt-codegen dbt-snapshot
 
 help:  ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' Makefile | awk -F ':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
@@ -49,3 +49,6 @@ dbt-codegen:  ## Staging skeleton: make dbt-codegen SOURCE=bronze TABLE=bts_flig
 		&& mv $(STG_DIR)/stg_$(TABLE).sql.tmp $(STG_DIR)/stg_$(TABLE).sql \
 		|| (rm -f $(STG_DIR)/stg_$(TABLE).sql.tmp; exit 1)
 	@echo "Created $(STG_DIR)/stg_$(TABLE).sql"
+
+dbt-snapshot: ## Record SCD2 history from sources (dbt snapshot)
+	$(DBT) snapshot $(DBT_DIRS)

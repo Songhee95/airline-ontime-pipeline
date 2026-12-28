@@ -6,3 +6,8 @@ sources:
       - name: bts_flights
         config:
           external_location: "/opt/airflow/data/bronze/bts/**/*.parquet"
+  - name: synthetic
+    tables:
+      - name: airport_names
+        config:
+          external_location: "/opt/airflow/data/synthetic/airport_names.csv"
